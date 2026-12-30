@@ -1,0 +1,17 @@
+{
+    "name": "Personal.Simulation",
+    "rootNamespace": "Personal.Simulation",
+    "references": [
+        "Personal.Services.Core.Runtime",
+        "Personal.Services.Common.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
