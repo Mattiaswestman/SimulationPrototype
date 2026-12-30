@@ -47,5 +47,5 @@ Name certain assets with prefixes/suffixes.
 - Ask before adding packages or new dependencies.
 
 # Workflow
-- Propose a plan and the files you'll change before writing code.
+- Propose a plan and the files you'll change before writing code, unless I've already said exactly what to do.
 - Work in small steps, and don't commit unless I ask.
