@@ -6,15 +6,20 @@ Unity Editor path: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.
 
 ## Commands
 - Compile check: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity -batchmode -nographics -quit -projectPath . -logFile -
-- Run EditMode tests: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile-
+- Run EditMode tests: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -
 
 ## Project Layout
 Organize assets into folders.
-- Assets/Audio/           Audio Clips.
-- Assets/Prefabs/         Prefabs.
-- Assets/Scenes/          Scenes.
-- Assets/Scripts/         C# Scripts.
-- Assets/Textures/        Textures & images.
+- Assets/Audio/             Audio Clips.
+- Assets/Prefabs/           Prefabs.
+- Assets/Scenes/            Scenes.
+- Assets/ScriptableObjects/ ScriptableObject assets.
+- Assets/Scripts/           C# Scripts.
+- Assets/Tests/             Test scripts and test assemblies.
+- Assets/Textures/          Textures & images.
+- Assets/ThirdParty/        Third-party assets.
+- Assets/TilePalettes/      Tile Palettes.
+- Assets/Tiles/             Tile assets.
 
 ## Asset Naming Conventions
 Name certain assets with prefixes/suffixes.
@@ -30,7 +35,7 @@ Name certain assets with prefixes/suffixes.
 
 ## Code Conventions
 - Use 'PascalCase' for types, methods, and properties; 'camelCase' for locals/parameters; private fields use `_camelCase`.
-- Use Allman braces, 'I'-prefixed interfaces, and 'Personal.ProjectName.*' namespaces.
+- Use Allman braces, 'I'-prefixed interfaces, and 'Personal.Simulation.*' namespaces.
 - Prefer [SerializeField] private fields instead of public fields. 
 - Use 'Assert.IsNotNull' for required dependencies.
 
