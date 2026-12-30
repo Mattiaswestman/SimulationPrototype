@@ -1,5 +1,6 @@
 using System;
 using Personal.Simulation.Enums;
+using UnityEngine;
 
 namespace Personal.Simulation.Data
 {
@@ -42,6 +43,38 @@ namespace Personal.Simulation.Data
         public void Set(int x, int y, TerrainType terrain)
         {
             _cells[ToIndex(x, y)] = terrain;
+        }
+
+        /// <summary>
+        /// Finds the cell of the given terrain closest to <paramref name="origin"/>. On ties, the first cell in
+        /// row order wins, so the result is deterministic.
+        /// </summary>
+        public bool TryFindNearest(TerrainType terrain, Vector2Int origin, out Vector2Int cell)
+        {
+            cell = default;
+            int bestDistance = int.MaxValue;
+
+            for (int y = 0; y < Height; y++)
+            {
+                for (int x = 0; x < Width; x++)
+                {
+                    if (_cells[y * Width + x] != terrain)
+                    {
+                        continue;
+                    }
+
+                    int dx = x - origin.x;
+                    int dy = y - origin.y;
+                    int distance = dx * dx + dy * dy;
+                    if (distance < bestDistance)
+                    {
+                        bestDistance = distance;
+                        cell = new Vector2Int(x, y);
+                    }
+                }
+            }
+
+            return bestDistance != int.MaxValue;
         }
 
         private int ToIndex(int x, int y)

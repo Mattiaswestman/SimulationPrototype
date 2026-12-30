@@ -155,6 +155,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _generationSettings: {fileID: 11400000, guid: 6ef29b25619d5baec8e4eeac0ce8c3b4, type: 2}
   _worldRenderer: {fileID: 764982628}
+  _characterPrefab: {fileID: 3317593259803278952, guid: 9a21be0089a77f62297d6ec508bbb447, type: 3}
+  _cameraFollow: {fileID: 1042035247}
 --- !u!114 &764982628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -210,6 +212,7 @@ GameObject:
   - component: {fileID: 1042035246}
   - component: {fileID: 1042035245}
   - component: {fileID: 1042035244}
+  - component: {fileID: 1042035247}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -260,7 +263,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 55
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -291,6 +294,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1042035247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042035243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a16e2044a60b6359b47ed7a156325ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _smoothTime: 0.15
 --- !u!1 &1697236727
 GameObject:
   m_ObjectHideFlags: 0
