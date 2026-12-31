@@ -5,8 +5,10 @@ Unity version: 6000.7.1f1.
 Unity Editor path: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.
 
 # Commands
-- Compile check: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -nographics -quit -projectPath . -logFile -
-- Run EditMode tests: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -
+Run these from the project root while the project is open in the Unity Editor. If `unity status` doesn't list the project, notify that no tests could be run.
+- Compile check: unity command script recompile, then unity command script recompile_status until it's 'completed' or 'up_to_date'.
+- Run EditMode tests: unity command test run --mode editor
+- Check Console errors: unity command console get --level error
 
 # Project Layout
 Organize assets into folders.
