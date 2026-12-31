@@ -5,7 +5,8 @@ using UnityEngine;
 namespace Personal.Simulation.Data
 {
     /// <summary>
-    /// The terrain of every cell in the level, independent of how it is rendered.
+    /// The terrain of every cell in the level and which cells are blocked by something built there, independent of
+    /// how it is rendered.
     /// </summary>
     public class WorldGrid
     {
@@ -13,6 +14,7 @@ namespace Personal.Simulation.Data
         public int Height { get; }
 
         private readonly TerrainType[] _cells;
+        private readonly bool[] _isBlocked;
 
         public WorldGrid(int width, int height)
         {
@@ -28,6 +30,7 @@ namespace Personal.Simulation.Data
             Width = width;
             Height = height;
             _cells = new TerrainType[width * height];
+            _isBlocked = new bool[width * height];
         }
 
         public bool IsInBounds(int x, int y)
@@ -43,6 +46,29 @@ namespace Personal.Simulation.Data
         public void Set(int x, int y, TerrainType terrain)
         {
             _cells[ToIndex(x, y)] = terrain;
+        }
+
+        /// <summary>
+        /// Sets whether something built in the cell, such as a wall, stops characters from entering it.
+        /// </summary>
+        public void SetBlocked(int x, int y, bool isBlocked)
+        {
+            _isBlocked[ToIndex(x, y)] = isBlocked;
+        }
+
+        /// <summary>
+        /// True if characters can enter the cell: it is inside the map, not a mountain and not blocked. Water is
+        /// walkable.
+        /// </summary>
+        public bool IsWalkable(int x, int y)
+        {
+            if (!IsInBounds(x, y))
+            {
+                return false;
+            }
+
+            int index = ToIndex(x, y);
+            return _cells[index] != TerrainType.Mountain && !_isBlocked[index];
         }
 
         /// <summary>

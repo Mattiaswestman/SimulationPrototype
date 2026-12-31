@@ -6,7 +6,7 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Game
 {
     /// <summary>
-    /// Free movement over a <see cref="WorldGrid"/>: mountains and the map edge block, water slows down.
+    /// Free movement over a <see cref="WorldGrid"/>: mountains, walls and the map edge block, water slows down.
     /// The character is treated as a square box of half size <c>halfSize</c> centred on its position.
     /// </summary>
     public class CharacterMovement
@@ -61,7 +61,7 @@ namespace Personal.Simulation.Game
         }
 
         /// <summary>
-        /// True if any corner of the character's box at <paramref name="position"/> is in a mountain or outside the grid.
+        /// True if any corner of the character's box at <paramref name="position"/> is in a cell that can't be entered.
         /// </summary>
         public bool IsBlocked(Vector2 position)
         {
@@ -84,9 +84,7 @@ namespace Personal.Simulation.Game
 
         private bool IsCellBlocked(float worldX, float worldY)
         {
-            int x = Mathf.FloorToInt(worldX);
-            int y = Mathf.FloorToInt(worldY);
-            return !_grid.IsInBounds(x, y) || _grid.Get(x, y) == TerrainType.Mountain;
+            return !_grid.IsWalkable(Mathf.FloorToInt(worldX), Mathf.FloorToInt(worldY));
         }
     }
 }

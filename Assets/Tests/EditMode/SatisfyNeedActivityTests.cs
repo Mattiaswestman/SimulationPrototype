@@ -33,9 +33,43 @@ namespace Personal.Simulation.Tests
         [TestCase(0f, 2f)]
         public void Priority_RisesAsNeedEmpties(float value, float expected)
         {
+            AddSource(6);
             var activity = CreateActivity(CreateNeed(value), CreateBody(0));
 
             Assert.AreEqual(expected, activity.Priority, 0.0001f);
+        }
+
+        [Test]
+        public void Priority_NoFreeSource_IsZeroUntilOneIsFree()
+        {
+            var source = AddSource(6);
+            var user = new object();
+            source.TryReserve(user);
+            var activity = CreateActivity(CreateNeed(0f), CreateBody(0));
+            Assert.AreEqual(0f, activity.Priority);
+
+            source.Release(user);
+
+            Assert.AreEqual(2f, activity.Priority);
+        }
+
+        [Test]
+        public void Tick_WayBecomesBlocked_EndsWithoutRestoringNeed()
+        {
+            AddSource(6);
+            var need = CreateNeed(0.1f);
+            var body = CreateBody(0);
+            var activity = CreateActivity(need, body);
+            activity.TryStart();
+            for (int y = 0; y < _grid.Height; y++)
+            {
+                _grid.SetBlocked(3, y, true);
+            }
+
+            RunUntilFinished(activity);
+
+            Assert.AreEqual(0.1f, need.Value);
+            Assert.AreEqual(2, body.Cell.x);
         }
 
         [Test]

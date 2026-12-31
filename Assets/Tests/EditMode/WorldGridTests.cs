@@ -38,6 +38,36 @@ namespace Personal.Simulation.Tests
             Assert.AreEqual(expected, grid.IsInBounds(x, y));
         }
 
+        [TestCase(TerrainType.Grass, true)]
+        [TestCase(TerrainType.Water, true)]
+        [TestCase(TerrainType.Mountain, false)]
+        public void IsWalkable_DependsOnTerrain(TerrainType terrain, bool expected)
+        {
+            var grid = new WorldGrid(2, 2);
+            grid.Set(1, 1, terrain);
+
+            Assert.AreEqual(expected, grid.IsWalkable(1, 1));
+        }
+
+        [Test]
+        public void IsWalkable_OutsideMap_ReturnsFalse()
+        {
+            Assert.IsFalse(new WorldGrid(2, 2).IsWalkable(2, 0));
+        }
+
+        [Test]
+        public void IsWalkable_BlockedCell_ReturnsFalseUntilUnblocked()
+        {
+            var grid = new WorldGrid(2, 2);
+
+            grid.SetBlocked(1, 1, true);
+            Assert.IsFalse(grid.IsWalkable(1, 1));
+            Assert.IsTrue(grid.IsWalkable(0, 1));
+
+            grid.SetBlocked(1, 1, false);
+            Assert.IsTrue(grid.IsWalkable(1, 1));
+        }
+
         [Test]
         public void Get_OutOfBounds_Throws()
         {

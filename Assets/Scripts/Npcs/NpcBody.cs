@@ -68,14 +68,25 @@ namespace Personal.Simulation.Npcs
             _nextIndex = 0;
         }
 
-        public void Move(float deltaTime)
+        /// <summary>
+        /// Continues along the path. Returns false and stops moving if the way has become blocked since the path was
+        /// found.
+        /// </summary>
+        public bool Move(float deltaTime)
         {
             if (!IsMoving)
             {
-                return;
+                return true;
             }
 
-            Vector2 target = GetCentre(_path[_nextIndex]);
+            Vector2Int nextCell = _path[_nextIndex];
+            if (Cell != nextCell && !_pathfinder.CanStep(Cell, nextCell))
+            {
+                StopMoving();
+                return false;
+            }
+
+            Vector2 target = GetCentre(nextCell);
             CharacterMovement movement = _pace == MovePace.Run ? _run : _walk;
             Position = movement.StepTowards(Position, target, deltaTime);
             if (Position == target)
@@ -84,6 +95,7 @@ namespace Personal.Simulation.Npcs
                 Position = target;
                 _nextIndex++;
             }
+            return true;
         }
 
         private static Vector2 GetCentre(Vector2Int cell)

@@ -14,9 +14,12 @@ namespace Personal.Simulation.Npcs
         public string Name => $"Satisfy {_need.Type}";
 
         /// <summary>
-        /// 0 until the need drops below its threshold, then from 1 up to 2 when it is empty.
+        /// 0 until the need drops below its threshold, then from 1 up to 2 when it is empty. Also 0 while no source is
+        /// free, so an NPC that waits for one notices as soon as it becomes free.
         /// </summary>
-        public float Priority => _need.IsBelowThreshold ? BasePriority + 1f - _need.Value / _need.SeekThreshold : 0f;
+        public float Priority => _need.IsBelowThreshold && _sources.HasFree(_need.Type)
+            ? BasePriority + 1f - _need.Value / _need.SeekThreshold
+            : 0f;
 
         public bool IsInterruptible => false;
 
@@ -38,12 +41,6 @@ namespace Personal.Simulation.Npcs
 
         public bool TryStart()
         {
-            // Checked first because a search without any goal would cover the whole map.
-            if (!_sources.HasFree(_need.Type))
-            {
-                return false;
-            }
-
             if (!_body.TryMoveTo(cell => _sources.TryGetFree(cell, _need.Type, out _), float.PositiveInfinity, MovePace.Run, out var destination))
             {
                 return false;
@@ -58,8 +55,8 @@ namespace Personal.Simulation.Npcs
         {
             if (_body.IsMoving)
             {
-                _body.Move(deltaTime);
-                return false;
+                // If the way is blocked, end here and let the brain look for another way or something else to do.
+                return !_body.Move(deltaTime);
             }
 
             _need.Restore(_source.RestorePerSecond * deltaTime);

@@ -84,6 +84,17 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
+        public void IsBlocked_BoxOverlapsBlockedCell_ReturnsTrue()
+        {
+            var grid = new WorldGrid(5, 5);
+            grid.SetBlocked(3, 2, true);
+            var movement = CreateMovement(grid);
+
+            Assert.IsTrue(movement.IsBlocked(new Vector2(2.7f, 2.5f)));
+            Assert.IsFalse(movement.IsBlocked(CellCentre));
+        }
+
+        [Test]
         public void StepTowards_TargetFarAway_MovesOneStepTowardsIt()
         {
             var movement = CreateMovement(new WorldGrid(5, 5));

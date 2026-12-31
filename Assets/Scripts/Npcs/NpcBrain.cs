@@ -15,6 +15,12 @@ namespace Personal.Simulation.Npcs
         /// </summary>
         public const float ReevaluationInterval = 0.5f;
 
+        /// <summary>
+        /// How long to wait before trying an activity again that couldn't start. Finding out that there is no way to
+        /// something means searching the whole map, so it shouldn't be done too often.
+        /// </summary>
+        public const float RetryDelay = 3f;
+
         private static readonly Comparison<INpcActivity> HighestPriorityFirst = (a, b) => b.Priority.CompareTo(a.Priority);
 
         public IReadOnlyList<Need> Needs { get; }
@@ -26,7 +32,9 @@ namespace Personal.Simulation.Npcs
 
         private readonly IReadOnlyList<INpcActivity> _activities;
         private readonly List<INpcActivity> _candidates = new List<INpcActivity>();
+        private readonly Dictionary<INpcActivity, double> _retryTimes = new Dictionary<INpcActivity, double>();
         private float _secondsToReevaluation = ReevaluationInterval;
+        private double _time;
 
         public NpcBrain(IReadOnlyList<Need> needs, IReadOnlyList<INpcActivity> activities)
         {
@@ -39,6 +47,7 @@ namespace Personal.Simulation.Npcs
 
         public void Tick(float deltaTime)
         {
+            _time += deltaTime;
             foreach (Need need in Needs)
             {
                 need.Drain(deltaTime);
@@ -84,7 +93,7 @@ namespace Personal.Simulation.Npcs
             _candidates.Clear();
             foreach (INpcActivity activity in _activities)
             {
-                if (activity != CurrentActivity && activity.Priority > minPriority)
+                if (activity != CurrentActivity && !IsWaitingToRetry(activity) && activity.Priority > minPriority)
                 {
                     _candidates.Add(activity);
                 }
@@ -99,7 +108,14 @@ namespace Personal.Simulation.Npcs
                     CurrentActivity = candidate;
                     return;
                 }
+
+                _retryTimes[candidate] = _time + RetryDelay;
             }
+        }
+
+        private bool IsWaitingToRetry(INpcActivity activity)
+        {
+            return _retryTimes.TryGetValue(activity, out double retryTime) && _time < retryTime;
         }
     }
 }

@@ -8,8 +8,8 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Game
 {
     /// <summary>
-    /// Finds the quickest path over a <see cref="WorldGrid"/> in eight directions. Mountains and the map edge block,
-    /// water is slower. Costs are measured in grass cells: one straight step on grass costs 1.
+    /// Finds the quickest path over a <see cref="WorldGrid"/> in eight directions. Mountains, walls and the map edge
+    /// block, water is slower. Costs are measured in grass cells: one straight step on grass costs 1.
     /// Buffers are reused between searches, so an instance must not be used from several threads.
     /// </summary>
     public class GridPathfinder
@@ -50,7 +50,8 @@ namespace Personal.Simulation.Game
         }
 
         /// <summary>
-        /// Finds the path to the goal cell that is quickest to reach from <paramref name="start"/>.
+        /// Finds the path to the goal cell that is quickest to reach from <paramref name="start"/>. The start may be
+        /// blocked, so a character can walk out of a cell where a wall was just built.
         /// </summary>
         /// <param name="isGoal">Called for cells in order of cost, until it returns true.</param>
         /// <param name="maxCost">Goals that cost more than this to reach are ignored.</param>
@@ -92,11 +93,22 @@ namespace Personal.Simulation.Game
         }
 
         /// <summary>
+        /// True if a character can go straight from one cell to a neighbouring one.
+        /// </summary>
+        public bool CanStep(Vector2Int from, Vector2Int to)
+        {
+            // A diagonal step also passes the two cells beside it, so both must be free to avoid cutting corners.
+            bool isDiagonal = from.x != to.x && from.y != to.y;
+            return IsWalkable(to)
+                && (!isDiagonal || (IsWalkable(new Vector2Int(to.x, from.y)) && IsWalkable(new Vector2Int(from.x, to.y))));
+        }
+
+        /// <summary>
         /// Dijkstra's algorithm. Returns the index of the cheapest goal, or <see cref="NoCell"/>.
         /// </summary>
         private int Search(Vector2Int start, Predicate<Vector2Int> isGoal, float maxCost)
         {
-            if (!IsWalkable(start))
+            if (!_grid.IsInBounds(start.x, start.y))
             {
                 return NoCell;
             }
@@ -127,7 +139,7 @@ namespace Personal.Simulation.Game
                 foreach (Vector2Int direction in Directions)
                 {
                     Vector2Int next = cell + direction;
-                    if (!CanStep(cell, direction))
+                    if (!CanStep(cell, next))
                     {
                         continue;
                     }
@@ -146,20 +158,6 @@ namespace Personal.Simulation.Game
             return NoCell;
         }
 
-        private bool CanStep(Vector2Int from, Vector2Int direction)
-        {
-            if (!IsWalkable(from + direction))
-            {
-                return false;
-            }
-
-            // A diagonal step also passes the two cells beside it, so both must be free to avoid cutting corners.
-            bool isDiagonal = direction.x != 0 && direction.y != 0;
-            return !isDiagonal
-                || (IsWalkable(new Vector2Int(from.x + direction.x, from.y))
-                    && IsWalkable(new Vector2Int(from.x, from.y + direction.y)));
-        }
-
         private float GetStepCost(Vector2Int from, Vector2Int to)
         {
             // Half of the step is in each cell.
@@ -175,7 +173,7 @@ namespace Personal.Simulation.Game
 
         private bool IsWalkable(Vector2Int cell)
         {
-            return _grid.IsInBounds(cell.x, cell.y) && _grid.Get(cell.x, cell.y) != TerrainType.Mountain;
+            return _grid.IsWalkable(cell.x, cell.y);
         }
 
         private int ToIndex(Vector2Int cell)

@@ -97,9 +97,35 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
-        public void TryFindPath_StartInMountain_ReturnsFalse()
+        public void TryFindPath_WallInTheWay_WalksAround()
         {
-            Assert.IsFalse(TryFindPath(CreateGrid("M.."), new Vector2Int(0, 0), new Vector2Int(2, 0), NoLimit, out _));
+            var grid = CreateGrid(
+                "...",
+                "...");
+            grid.SetBlocked(1, 0, true);
+
+            var path = FindPath(grid, new Vector2Int(0, 0), new Vector2Int(2, 0));
+
+            CollectionAssert.AreEqual(
+                new[] { new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(2, 1), new Vector2Int(2, 0) },
+                path);
+        }
+
+        [Test]
+        public void TryFindPath_StartIsBlocked_WalksOut()
+        {
+            var grid = CreateGrid("...");
+            grid.SetBlocked(0, 0, true);
+
+            var path = FindPath(grid, new Vector2Int(0, 0), new Vector2Int(2, 0));
+
+            CollectionAssert.AreEqual(new[] { new Vector2Int(1, 0), new Vector2Int(2, 0) }, path);
+        }
+
+        [Test]
+        public void TryFindPath_StartOutsideMap_ReturnsFalse()
+        {
+            Assert.IsFalse(TryFindPath(CreateGrid("..."), new Vector2Int(-1, 0), new Vector2Int(2, 0), NoLimit, out _));
         }
 
         [Test]
