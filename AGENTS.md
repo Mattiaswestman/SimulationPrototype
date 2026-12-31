@@ -1,12 +1,12 @@
 A game project within the colony sim & management/construction genre. Similar games are Prison Architect, Rimworld, Dwarf Fortress.
 
 C# only.
-Unity version: 2022.3.62f3.
-Unity Editor path: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity.
+Unity version: 6000.7.1f1.
+Unity Editor path: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity.
 
 # Commands
-- Compile check: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity -batchmode -nographics -quit -projectPath . -logFile -
-- Run EditMode tests: ~/Unity/Hub/Editor/2022.3.62f3/Editor/Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -
+- Compile check: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -nographics -quit -projectPath . -logFile -
+- Run EditMode tests: ~/Unity/Hub/Editor/6000.7.1f1/Editor/Unity -batchmode -nographics -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile -
 
 # Project Layout
 Organize assets into folders.
