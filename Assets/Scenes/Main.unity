@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 49978673}
   - component: {fileID: 49978672}
   - component: {fileID: 49978674}
+  - component: {fileID: 49978675}
   m_Layer: 0
   m_Name: Construction
   m_TagString: Untagged
@@ -185,6 +186,19 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b50eacf87940d774c9426003a27594b6, type: 2}
   - {fileID: 11400000, guid: 033b887887a499a0187dae1a36867433, type: 2}
   _previewAlpha: 0.7
+--- !u!114 &49978675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49978671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ece0a408e1b906549de46c422f3d4b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.Construction.StructureBuilder
+  _level: {fileID: 764982627}
 --- !u!1 &764982626
 GameObject:
   m_ObjectHideFlags: 0

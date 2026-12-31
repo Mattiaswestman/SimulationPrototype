@@ -1,5 +1,7 @@
+using System;
 using Personal.Simulation.Enums;
 using Personal.Simulation.Needs;
+using UnityEngine;
 using UnityEngine.Assertions;
 
 namespace Personal.Simulation.Npcs
@@ -14,10 +16,10 @@ namespace Personal.Simulation.Npcs
         public string Name => $"Satisfy {_need.Type}";
 
         /// <summary>
-        /// 0 until the need drops below its threshold, then from 1 up to 2 when it is empty. Also 0 while no source is
-        /// free, so an NPC that waits for one notices as soon as it becomes free.
+        /// 0 until the need drops below its threshold, then from 1 up to 2 when it is empty. Also 0 while there is
+        /// no free source that can be reached.
         /// </summary>
-        public float Priority => _need.IsBelowThreshold && _sources.HasFree(_need.Type)
+        public float Priority => _need.IsBelowThreshold && _sources.HasFree(_need.Type, _canReach)
             ? BasePriority + 1f - _need.Value / _need.SeekThreshold
             : 0f;
 
@@ -26,6 +28,7 @@ namespace Personal.Simulation.Npcs
         private readonly Need _need;
         private readonly NeedSourceRegistry _sources;
         private readonly NpcBody _body;
+        private readonly Predicate<Vector2Int> _canReach;
         private NeedSource _source;
 
         public SatisfyNeedActivity(Need need, NeedSourceRegistry sources, NpcBody body)
@@ -37,6 +40,7 @@ namespace Personal.Simulation.Npcs
             _need = need;
             _sources = sources;
             _body = body;
+            _canReach = body.CanReach;
         }
 
         public bool TryStart()

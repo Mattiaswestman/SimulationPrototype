@@ -62,6 +62,14 @@ namespace Personal.Simulation.Npcs
             return true;
         }
 
+        /// <summary>
+        /// True if there is a way from where the NPC is now to the cell.
+        /// </summary>
+        public bool CanReach(Vector2Int cell)
+        {
+            return _pathfinder.CanReach(Cell, cell);
+        }
+
         public void StopMoving()
         {
             _path.Clear();

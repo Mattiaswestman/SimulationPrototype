@@ -1,5 +1,7 @@
+using System;
 using Personal.Simulation.Construction;
 using Personal.Simulation.Enums;
+using UnityEngine;
 using UnityEngine.Assertions;
 
 namespace Personal.Simulation.Npcs
@@ -14,11 +16,12 @@ namespace Personal.Simulation.Npcs
         private const float WorkPriority = 0.5f;
 
         public string Name => "Build";
-        public float Priority => _blueprint != null || _buildMap.HasFreeBlueprint() ? WorkPriority : 0f;
+        public float Priority => _blueprint != null || _buildMap.HasFreeBlueprint(_canReach) ? WorkPriority : 0f;
         public bool IsInterruptible => true;
 
         private readonly BuildMap _buildMap;
         private readonly NpcBody _body;
+        private readonly Predicate<Vector2Int> _canReach;
         private Blueprint _blueprint;
 
         public BuildActivity(BuildMap buildMap, NpcBody body)
@@ -28,6 +31,7 @@ namespace Personal.Simulation.Npcs
 
             _buildMap = buildMap;
             _body = body;
+            _canReach = body.CanReach;
         }
 
         public bool TryStart()

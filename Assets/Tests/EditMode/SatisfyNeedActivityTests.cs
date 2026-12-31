@@ -129,6 +129,7 @@ namespace Personal.Simulation.Tests
                 _grid.Set(3, y, TerrainType.Mountain);
             }
 
+            Assert.AreEqual(0f, CreateActivity(CreateNeed(0.1f), CreateBody(0)).Priority);
             Assert.IsFalse(CreateActivity(CreateNeed(0.1f), CreateBody(0)).TryStart());
             Assert.IsTrue(source.Reservation.IsFree);
         }

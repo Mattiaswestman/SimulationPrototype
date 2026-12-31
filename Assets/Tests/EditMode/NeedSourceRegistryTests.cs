@@ -38,11 +38,11 @@ namespace Personal.Simulation.Tests
             var user = new object();
 
             Assert.IsTrue(bed.Reservation.TryReserve(user));
-            Assert.IsFalse(registry.HasFree(NeedType.Energy));
+            Assert.IsFalse(registry.HasFree(NeedType.Energy, _ => true));
             Assert.IsFalse(registry.TryGetFree(Cell, NeedType.Energy, out _));
 
             bed.Reservation.Release(user);
-            Assert.IsTrue(registry.HasFree(NeedType.Energy));
+            Assert.IsTrue(registry.HasFree(NeedType.Energy, _ => true));
             Assert.IsTrue(registry.TryGetFree(Cell, NeedType.Energy, out _));
         }
 
@@ -51,7 +51,15 @@ namespace Personal.Simulation.Tests
         {
             var registry = CreateRegistry(CreateSource(NeedType.Energy));
 
-            Assert.IsFalse(registry.HasFree(NeedType.Hunger));
+            Assert.IsFalse(registry.HasFree(NeedType.Hunger, _ => true));
+        }
+
+        [Test]
+        public void HasFree_CannotBeReached_ReturnsFalse()
+        {
+            var registry = CreateRegistry(CreateSource(NeedType.Energy));
+
+            Assert.IsFalse(registry.HasFree(NeedType.Energy, cell => cell != Cell));
         }
 
         [Test]

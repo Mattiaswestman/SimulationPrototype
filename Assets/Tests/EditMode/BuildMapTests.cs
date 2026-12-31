@@ -154,14 +154,22 @@ namespace Personal.Simulation.Tests
         {
             var blueprint = Place(Cell);
             var beside = Cell + Vector2Int.one;
-            Assert.IsTrue(_map.HasFreeBlueprint());
+            Assert.IsTrue(_map.HasFreeBlueprint(_ => true));
             Assert.IsTrue(_map.TryGetFreeBlueprintBeside(beside, out var found));
             Assert.AreSame(blueprint, found);
 
             blueprint.Reservation.TryReserve(this);
 
-            Assert.IsFalse(_map.HasFreeBlueprint());
+            Assert.IsFalse(_map.HasFreeBlueprint(_ => true));
             Assert.IsFalse(_map.TryGetFreeBlueprintBeside(beside, out _));
+        }
+
+        [Test]
+        public void HasFreeBlueprint_NoCellBesideCanBeReached_ReturnsFalse()
+        {
+            Place(Cell);
+
+            Assert.IsFalse(_map.HasFreeBlueprint(cell => cell == Cell));
         }
 
         [Test]

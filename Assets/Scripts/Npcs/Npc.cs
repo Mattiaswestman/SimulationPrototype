@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Personal.Simulation.Data;
 using Personal.Simulation.Game;
 using Personal.Simulation.Needs;
 using Personal.Simulation.ScriptableObjects;
@@ -19,15 +18,15 @@ namespace Personal.Simulation.Npcs
 
         public void Initialize(
             NpcSettings settings,
-            WorldGrid grid,
+            Level level,
             GridPathfinder pathfinder,
-            NeedSourceRegistry sources,
             Vector2Int startCell,
             System.Random random)
         {
             Assert.IsNotNull(settings, $"{nameof(Npc)} requires settings.");
+            Assert.IsNotNull(level, $"{nameof(Npc)} requires a level.");
 
-            _body = new NpcBody(grid, pathfinder, settings.WalkSpeed, settings.RunSpeed, settings.WaterSpeedMultiplier, startCell);
+            _body = new NpcBody(level.Grid, pathfinder, settings.WalkSpeed, settings.RunSpeed, settings.WaterSpeedMultiplier, startCell);
 
             var needs = new List<Need>();
             var activities = new List<INpcActivity>();
@@ -36,9 +35,10 @@ namespace Personal.Simulation.Npcs
                 float startValue = Mathf.Lerp(needSettings.MinStartValue, needSettings.MaxStartValue, (float)random.NextDouble());
                 var need = new Need(needSettings.Type, needSettings.SecondsToEmpty, needSettings.SeekThreshold, startValue);
                 needs.Add(need);
-                activities.Add(new SatisfyNeedActivity(need, sources, _body));
+                activities.Add(new SatisfyNeedActivity(need, level.NeedSources, _body));
             }
-            activities.Add(new WanderActivity(grid, _body, settings.WanderRadius, random));
+            activities.Add(new BuildActivity(level.BuildMap, _body));
+            activities.Add(new WanderActivity(level.Grid, _body, settings.WanderRadius, random));
 
             _brain = new NpcBrain(needs, activities);
             ApplyPosition();

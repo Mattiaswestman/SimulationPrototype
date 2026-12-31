@@ -30,6 +30,7 @@ namespace Personal.Simulation.Game
         };
 
         private readonly WorldGrid _grid;
+        private readonly GridRegions _regions;
         private readonly float _waterCost;
         private readonly float[] _costs;
         private readonly int[] _previous;
@@ -44,6 +45,7 @@ namespace Personal.Simulation.Game
             }
 
             _grid = grid;
+            _regions = new GridRegions(grid);
             _waterCost = 1f / waterSpeedMultiplier;
             _costs = new float[grid.Width * grid.Height];
             _previous = new int[grid.Width * grid.Height];
@@ -76,6 +78,15 @@ namespace Personal.Simulation.Game
             }
             path.Reverse();
             return true;
+        }
+
+        /// <summary>
+        /// True if there is a path between the cells. Much quicker than searching for one, above all when there is
+        /// none, since that search covers everything within reach.
+        /// </summary>
+        public bool CanReach(Vector2Int from, Vector2Int to)
+        {
+            return _regions.CanReach(from, to);
         }
 
         /// <summary>

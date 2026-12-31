@@ -107,13 +107,14 @@ namespace Personal.Simulation.Construction
         }
 
         /// <summary>
-        /// True if any blueprint has no builder. Check this before searching for a path to one.
+        /// True if any blueprint has no builder and can be built from a cell that can be reached. Check this before
+        /// searching for a path to one, to avoid searching the whole map for nothing.
         /// </summary>
-        public bool HasFreeBlueprint()
+        public bool HasFreeBlueprint(Predicate<Vector2Int> canReach)
         {
             foreach (Blueprint blueprint in _blueprints.Values)
             {
-                if (blueprint.Reservation.IsFree)
+                if (blueprint.Reservation.IsFree && CanReachBlueprint(blueprint, canReach))
                 {
                     return true;
                 }
@@ -166,6 +167,19 @@ namespace Personal.Simulation.Construction
 
             BlueprintRemoved?.Invoke(blueprint);
             BlueprintCompleted?.Invoke(blueprint);
+        }
+
+        private bool CanReachBlueprint(Blueprint blueprint, Predicate<Vector2Int> canReach)
+        {
+            foreach (Vector2Int offset in Neighbours)
+            {
+                Vector2Int cell = blueprint.Cell + offset;
+                if (CanBuildFrom(cell) && canReach(cell))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private bool IsOccupied(Vector2Int cell)

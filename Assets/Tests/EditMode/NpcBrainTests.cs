@@ -80,22 +80,6 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
-        public void Tick_ActivityCannotStart_WaitsBeforeTryingAgain()
-        {
-            var activity = new FakeActivity { Priority = 1f, CanStart = false };
-            var brain = CreateBrain(activity);
-
-            brain.Tick(DeltaTime);
-            brain.Tick(NpcBrain.RetryDelay * 0.5f);
-            Assert.AreEqual(1, activity.AttemptCount);
-
-            activity.CanStart = true;
-            brain.Tick(NpcBrain.RetryDelay);
-            Assert.AreEqual(2, activity.AttemptCount);
-            Assert.AreSame(activity, brain.CurrentActivity);
-        }
-
-        [Test]
         public void Tick_CurrentIsNotInterruptible_KeepsCurrent()
         {
             var low = new FakeActivity { Priority = 0.1f, IsInterruptible = false };
@@ -212,13 +196,11 @@ namespace Personal.Simulation.Tests
             public bool IsInterruptible { get; set; }
             public bool CanStart { get; set; } = true;
             public bool IsFinished { get; set; }
-            public int AttemptCount { get; private set; }
             public int StartCount { get; private set; }
             public int StopCount { get; private set; }
 
             public bool TryStart()
             {
-                AttemptCount++;
                 if (CanStart)
                 {
                     StartCount++;

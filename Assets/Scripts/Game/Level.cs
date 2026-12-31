@@ -2,6 +2,7 @@ using System;
 using Personal.Simulation.Cameras;
 using Personal.Simulation.Construction;
 using Personal.Simulation.Data;
+using Personal.Simulation.Needs;
 using Personal.Simulation.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.Assertions;
@@ -9,7 +10,8 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Game
 {
     /// <summary>
-    /// Generates and renders the level when the scene starts, and keeps the grid and the build map for other systems.
+    /// Generates and renders the level when the scene starts, and keeps what other systems share: the grid, the
+    /// build map and the need sources.
     /// </summary>
     public class Level : MonoBehaviour
     {
@@ -20,6 +22,7 @@ namespace Personal.Simulation.Game
 
         public WorldGrid Grid { get; private set; }
         public BuildMap BuildMap { get; private set; }
+        public NeedSourceRegistry NeedSources { get; private set; }
         public int Seed { get; private set; }
         public Rect Bounds => new Rect(0f, 0f, Grid.Width, Grid.Height);
 
@@ -46,6 +49,7 @@ namespace Personal.Simulation.Game
 
             Grid = WorldGenerator.Generate(_generationSettings, Seed);
             BuildMap = new BuildMap(Grid);
+            NeedSources = new NeedSourceRegistry();
             _worldRenderer.Render(Grid);
 
             _cameraPan.Initialize(Bounds);

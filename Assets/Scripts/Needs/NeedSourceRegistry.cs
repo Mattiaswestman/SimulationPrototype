@@ -24,14 +24,14 @@ namespace Personal.Simulation.Needs
         }
 
         /// <summary>
-        /// True if any source of the type is free. Check this before searching for a path, to avoid searching the
-        /// whole map for nothing.
+        /// True if any source of the type is free and in a cell that can be reached. Check this before searching for a
+        /// path, to avoid searching the whole map for nothing.
         /// </summary>
-        public bool HasFree(NeedType type)
+        public bool HasFree(NeedType type, Predicate<Vector2Int> canReach)
         {
             foreach (NeedSource source in _sources.Values)
             {
-                if (source.Type == type && source.Reservation.IsFree)
+                if (source.Type == type && source.Reservation.IsFree && canReach(source.Cell))
                 {
                     return true;
                 }

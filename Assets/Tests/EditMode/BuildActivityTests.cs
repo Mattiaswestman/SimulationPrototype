@@ -101,6 +101,7 @@ namespace Personal.Simulation.Tests
                 _grid.SetBlocked(3, y, true);
             }
 
+            Assert.AreEqual(0f, CreateActivity(0, 0).Priority);
             Assert.IsFalse(CreateActivity(0, 0).TryStart());
             Assert.IsTrue(_blueprints[0].Reservation.IsFree);
         }

@@ -85,9 +85,8 @@ namespace Personal.Simulation.Npcs
             }
 
             // Sources first, so that they are not the ones left out if there is too little space.
-            var sources = new NeedSourceRegistry();
-            SpawnSources(_foodPrefab, _foodCount, freeCells, sources, random);
-            SpawnSources(_bedPrefab, _bedCount, freeCells, sources, random);
+            SpawnSources(_foodPrefab, _foodCount, freeCells, random);
+            SpawnSources(_bedPrefab, _bedCount, freeCells, random);
 
             for (int i = 0; i < _npcCount && TryTakeRandomCell(freeCells, random, out var cell); i++)
             {
@@ -95,7 +94,7 @@ namespace Personal.Simulation.Npcs
                 npc.name = $"{_npcPrefab.name} {i + 1}";
 
                 // Each NPC gets its own generator, so what it does doesn't depend on when the others act.
-                npc.Initialize(_npcSettings, grid, pathfinder, sources, cell, new System.Random(random.Next()));
+                npc.Initialize(_npcSettings, _level, pathfinder, cell, new System.Random(random.Next()));
             }
         }
 
@@ -110,12 +109,12 @@ namespace Personal.Simulation.Npcs
             return cells;
         }
 
-        private void SpawnSources(NeedSourceView prefab, int count, List<Vector2Int> freeCells, NeedSourceRegistry sources, System.Random random)
+        private void SpawnSources(NeedSourceView prefab, int count, List<Vector2Int> freeCells, System.Random random)
         {
             for (int i = 0; i < count && TryTakeRandomCell(freeCells, random, out var cell); i++)
             {
                 NeedSourceView view = Spawn(prefab, cell);
-                sources.Add(view.CreateSource(cell));
+                _level.NeedSources.Add(view.CreateSource(cell));
                 _level.BuildMap.AddStructure(cell);
             }
         }

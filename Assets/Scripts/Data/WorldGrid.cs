@@ -13,6 +13,11 @@ namespace Personal.Simulation.Data
         public int Width { get; }
         public int Height { get; }
 
+        /// <summary>
+        /// Increases with every change, so that anything calculated from the grid can tell when it is out of date.
+        /// </summary>
+        public int Version { get; private set; }
+
         private readonly TerrainType[] _cells;
         private readonly bool[] _isBlocked;
 
@@ -46,6 +51,7 @@ namespace Personal.Simulation.Data
         public void Set(int x, int y, TerrainType terrain)
         {
             _cells[ToIndex(x, y)] = terrain;
+            Version++;
         }
 
         /// <summary>
@@ -54,6 +60,7 @@ namespace Personal.Simulation.Data
         public void SetBlocked(int x, int y, bool isBlocked)
         {
             _isBlocked[ToIndex(x, y)] = isBlocked;
+            Version++;
         }
 
         /// <summary>
