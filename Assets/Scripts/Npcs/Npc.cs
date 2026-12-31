@@ -27,7 +27,7 @@ namespace Personal.Simulation.Npcs
         {
             Assert.IsNotNull(settings, $"{nameof(Npc)} requires settings.");
 
-            _body = new NpcBody(grid, pathfinder, settings.MoveSpeed, settings.WaterSpeedMultiplier, startCell);
+            _body = new NpcBody(grid, pathfinder, settings.WalkSpeed, settings.RunSpeed, settings.WaterSpeedMultiplier, startCell);
 
             var needs = new List<Need>();
             var activities = new List<INpcActivity>();

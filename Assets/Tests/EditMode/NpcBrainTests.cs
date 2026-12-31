@@ -137,7 +137,7 @@ namespace Personal.Simulation.Tests
             var hasSlept = new bool[3];
             for (int i = 0; i < 3; i++)
             {
-                var body = new NpcBody(grid, pathfinder, 2f, 0.5f, new Vector2Int(8 + i, 10));
+                var body = new NpcBody(grid, pathfinder, 1f, 3f, 0.5f, new Vector2Int(8 + i, 10));
                 var hunger = new Need(NeedType.Hunger, 180f, 0.3f, 0.4f);
                 var energy = new Need(NeedType.Energy, 300f, 0.3f, 0.4f);
                 bodies.Add(body);

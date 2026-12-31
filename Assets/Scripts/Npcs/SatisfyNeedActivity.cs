@@ -1,10 +1,11 @@
+using Personal.Simulation.Enums;
 using Personal.Simulation.Needs;
 using UnityEngine.Assertions;
 
 namespace Personal.Simulation.Npcs
 {
     /// <summary>
-    /// Walks to the nearest free source of a need, such as food or a bed, and uses it until the need is full.
+    /// Runs to the nearest free source of a need, such as food or a bed, and uses it until the need is full.
     /// </summary>
     public class SatisfyNeedActivity : INpcActivity
     {
@@ -43,7 +44,7 @@ namespace Personal.Simulation.Npcs
                 return false;
             }
 
-            if (!_body.TryWalkTo(cell => _sources.TryGetFree(cell, _need.Type, out _), float.PositiveInfinity, out var destination))
+            if (!_body.TryMoveTo(cell => _sources.TryGetFree(cell, _need.Type, out _), float.PositiveInfinity, MovePace.Run, out var destination))
             {
                 return false;
             }
@@ -55,9 +56,9 @@ namespace Personal.Simulation.Npcs
 
         public bool Tick(float deltaTime)
         {
-            if (_body.IsWalking)
+            if (_body.IsMoving)
             {
-                _body.Walk(deltaTime);
+                _body.Move(deltaTime);
                 return false;
             }
 

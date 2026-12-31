@@ -12,6 +12,8 @@ namespace Personal.Simulation.Tests
     {
         private const float DeltaTime = 0.1f;
         private const float SeekThreshold = 0.3f;
+        private const float WalkSpeed = 1f;
+        private const float RunSpeed = 3f;
 
         private WorldGrid _grid;
         private GridPathfinder _pathfinder;
@@ -52,7 +54,21 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
-        public void Tick_WhileWalking_DoesNotRestoreNeed()
+        public void Tick_OnTheWay_MovesAtRunSpeed()
+        {
+            AddSource(6);
+            var body = CreateBody(0);
+            var activity = CreateActivity(CreateNeed(0.1f), body);
+            activity.TryStart();
+            Vector2 start = body.Position;
+
+            activity.Tick(DeltaTime);
+
+            Assert.AreEqual(RunSpeed * DeltaTime, Vector2.Distance(start, body.Position), 0.0001f);
+        }
+
+        [Test]
+        public void Tick_OnTheWay_DoesNotRestoreNeed()
         {
             AddSource(6);
             var need = CreateNeed(0.1f);
@@ -105,7 +121,7 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
-        public void Stop_WhileWalking_ReleasesSource()
+        public void Stop_OnTheWay_ReleasesSource()
         {
             var source = AddSource(6);
             var activity = CreateActivity(CreateNeed(0.1f), CreateBody(0));
@@ -140,7 +156,7 @@ namespace Personal.Simulation.Tests
 
         private NpcBody CreateBody(int x)
         {
-            return new NpcBody(_grid, _pathfinder, 2f, 0.5f, new Vector2Int(x, 1));
+            return new NpcBody(_grid, _pathfinder, WalkSpeed, RunSpeed, 0.5f, new Vector2Int(x, 1));
         }
 
         private SatisfyNeedActivity CreateActivity(Need need, NpcBody body)

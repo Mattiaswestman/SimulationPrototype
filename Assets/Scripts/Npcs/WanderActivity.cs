@@ -49,22 +49,22 @@ namespace Personal.Simulation.Npcs
                 var offset = new Vector2Int(_random.Next(-_radius, _radius + 1), _random.Next(-_radius, _radius + 1));
                 Vector2Int target = _body.Cell + offset;
                 bool isGrass = _grid.IsInBounds(target.x, target.y) && _grid.Get(target.x, target.y) == TerrainType.Grass;
-                if (isGrass && _body.TryWalkTo(cell => cell == target, _radius * MaxCostPerRadius, out _))
+                if (isGrass && _body.TryMoveTo(cell => cell == target, _radius * MaxCostPerRadius, MovePace.Walk, out _))
                 {
                     return true;
                 }
             }
 
             // Nowhere to go this time, so only pause.
-            _body.StopWalking();
+            _body.StopMoving();
             return true;
         }
 
         public bool Tick(float deltaTime)
         {
-            if (_body.IsWalking)
+            if (_body.IsMoving)
             {
-                _body.Walk(deltaTime);
+                _body.Move(deltaTime);
                 return false;
             }
 

@@ -12,6 +12,8 @@ namespace Personal.Simulation.Tests
     {
         private const int Radius = 3;
         private const float DeltaTime = 0.1f;
+        private const float WalkSpeed = 1f;
+        private const float RunSpeed = 3f;
 
         [Test]
         public void Tick_ManyWalks_StaysWithinRadiusAndNeverEntersMountain()
@@ -35,6 +37,20 @@ namespace Personal.Simulation.Tests
             }
 
             Assert.IsTrue(hasMoved);
+        }
+
+        [Test]
+        public void Tick_WhileMoving_MovesAtWalkSpeed()
+        {
+            var grid = new WorldGrid(20, 20);
+            var body = CreateBody(grid, new Vector2Int(10, 10));
+            var activity = new WanderActivity(grid, body, Radius, new System.Random(1));
+            activity.TryStart();
+            Vector2 start = body.Position;
+
+            activity.Tick(DeltaTime);
+
+            Assert.AreEqual(WalkSpeed * DeltaTime, Vector2.Distance(start, body.Position), 0.0001f);
         }
 
         [Test]
@@ -80,7 +96,7 @@ namespace Personal.Simulation.Tests
 
         private static NpcBody CreateBody(WorldGrid grid, Vector2Int cell)
         {
-            return new NpcBody(grid, new GridPathfinder(grid, 0.5f), 2f, 0.5f, cell);
+            return new NpcBody(grid, new GridPathfinder(grid, 0.5f), WalkSpeed, RunSpeed, 0.5f, cell);
         }
     }
 }
