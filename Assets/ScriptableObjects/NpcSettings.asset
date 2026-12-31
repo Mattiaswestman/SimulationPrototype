@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af45724bb9cc245c9979c2e4f9751be9, type: 3}
   m_Name: NpcSettings
   m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.ScriptableObjects.NpcSettings
-  _moveSpeed: 1
+  _walkSpeed: 1
+  _runSpeed: 2
   _waterSpeedMultiplier: 0.5
   _wanderRadius: 8
   _needs:
