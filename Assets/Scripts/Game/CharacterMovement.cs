@@ -52,6 +52,15 @@ namespace Personal.Simulation.Game
         }
 
         /// <summary>
+        /// Moves straight towards <paramref name="target"/> and stops exactly on it. Doesn't check for obstacles, so
+        /// use it to follow a path from <see cref="GridPathfinder"/>.
+        /// </summary>
+        public Vector2 StepTowards(Vector2 position, Vector2 target, float deltaTime)
+        {
+            return Vector2.MoveTowards(position, target, _speed * GetSpeedMultiplier(position) * deltaTime);
+        }
+
+        /// <summary>
         /// True if any corner of the character's box at <paramref name="position"/> is in a mountain or outside the grid.
         /// </summary>
         public bool IsBlocked(Vector2 position)
