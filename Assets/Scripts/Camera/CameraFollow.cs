@@ -64,23 +64,10 @@ namespace Personal.Simulation.Cameras
 
             if (_hasBounds)
             {
-                float halfHeight = _camera.orthographicSize;
-                float halfWidth = halfHeight * _camera.aspect;
-                desired.x = ClampAxis(desired.x, _bounds.xMin, _bounds.xMax, halfWidth);
-                desired.y = ClampAxis(desired.y, _bounds.yMin, _bounds.yMax, halfHeight);
+                desired = CameraBounds.Clamp(_camera, desired, _bounds);
             }
 
             return desired;
-        }
-
-        private static float ClampAxis(float value, float min, float max, float halfExtent)
-        {
-            // If the map is smaller than the view on this axis, keep it centred.
-            if (max - min <= halfExtent * 2f)
-            {
-                return (min + max) * 0.5f;
-            }
-            return Mathf.Clamp(value, min + halfExtent, max - halfExtent);
         }
     }
 }

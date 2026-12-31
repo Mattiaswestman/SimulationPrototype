@@ -1,8 +1,10 @@
+using Personal.Simulation.Controls;
 using Personal.Simulation.Data;
+using Personal.Simulation.Game;
 using UnityEngine;
 using UnityEngine.Assertions;
 
-namespace Personal.Simulation.Game
+namespace Personal.Simulation.Testing
 {
     /// <summary>
     /// A test character moved with WASD. Call <see cref="Initialize"/> after spawning it.
@@ -35,30 +37,8 @@ namespace Personal.Simulation.Game
             }
 
             Vector3 current = transform.position;
-            Vector2 next = _movement.Step(current, ReadInput(), Time.deltaTime);
+            Vector2 next = _movement.Step(current, WasdInput.ReadDirection(), Time.deltaTime);
             transform.position = new Vector3(next.x, next.y, current.z);
-        }
-
-        private static Vector2 ReadInput()
-        {
-            var input = Vector2.zero;
-            if (Input.GetKey(KeyCode.W))
-            {
-                input.y += 1f;
-            }
-            if (Input.GetKey(KeyCode.S))
-            {
-                input.y -= 1f;
-            }
-            if (Input.GetKey(KeyCode.D))
-            {
-                input.x += 1f;
-            }
-            if (Input.GetKey(KeyCode.A))
-            {
-                input.x -= 1f;
-            }
-            return input;
         }
     }
 }

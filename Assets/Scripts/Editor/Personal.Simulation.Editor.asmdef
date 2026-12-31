@@ -1,7 +1,9 @@
 {
     "name": "Personal.Simulation.Editor",
     "rootNamespace": "Personal.Simulation.Editor",
-    "references": [],
+    "references": [
+        "Personal.Simulation"
+    ],
     "includePlatforms": [
         "Editor"
     ],
