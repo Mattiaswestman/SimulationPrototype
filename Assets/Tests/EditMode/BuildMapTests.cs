@@ -22,7 +22,7 @@ namespace Personal.Simulation.Tests
         {
             _grid = new WorldGrid(3, 3);
             _map = new BuildMap(_grid);
-            _wall = ScriptableObject.CreateInstance<BuildableDefinition>();
+            _wall = TestBuildables.Create(2f, true);
         }
 
         [TearDown]
@@ -109,11 +109,97 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
+        public void Complete_Wall_BlocksCellAndReplacesBlueprint()
+        {
+            var blueprint = Place(Cell);
+            var events = new List<string>();
+            _map.BlueprintRemoved += _ => events.Add("removed");
+            _map.BlueprintCompleted += _ => events.Add("completed");
+
+            _map.Complete(blueprint);
+
+            CollectionAssert.AreEqual(new[] { "removed", "completed" }, events);
+            Assert.IsFalse(_grid.IsWalkable(Cell.x, Cell.y));
+            Assert.IsFalse(_map.Contains(blueprint));
+            Assert.IsFalse(_map.CanPlace(Cell));
+            Assert.IsFalse(_map.TryCancel(Cell));
+        }
+
+        [Test]
+        public void Complete_NonBlocking_LeavesCellWalkable()
+        {
+            var bed = TestBuildables.Create(2f, false);
+            Blueprint blueprint = null;
+            _map.BlueprintAdded += added => blueprint = added;
+            _map.TryPlace(Cell, bed);
+
+            _map.Complete(blueprint);
+
+            Assert.IsTrue(_grid.IsWalkable(Cell.x, Cell.y));
+            Assert.IsFalse(_map.CanPlace(Cell));
+            UnityEngine.Object.DestroyImmediate(bed);
+        }
+
+        [Test]
+        public void Complete_CancelledBlueprint_Throws()
+        {
+            var blueprint = Place(Cell);
+            _map.TryCancel(Cell);
+
+            Assert.Throws<InvalidOperationException>(() => _map.Complete(blueprint));
+        }
+
+        [Test]
+        public void ReservedBlueprint_IsNotFree()
+        {
+            var blueprint = Place(Cell);
+            var beside = Cell + Vector2Int.one;
+            Assert.IsTrue(_map.HasFreeBlueprint());
+            Assert.IsTrue(_map.TryGetFreeBlueprintBeside(beside, out var found));
+            Assert.AreSame(blueprint, found);
+
+            blueprint.Reservation.TryReserve(this);
+
+            Assert.IsFalse(_map.HasFreeBlueprint());
+            Assert.IsFalse(_map.TryGetFreeBlueprintBeside(beside, out _));
+        }
+
+        [Test]
+        public void TryGetFreeBlueprintBeside_OwnCell_ReturnsFalse()
+        {
+            Place(Cell);
+
+            Assert.IsFalse(_map.TryGetFreeBlueprintBeside(Cell, out _));
+        }
+
+        [Test]
+        public void CanBuildFrom_PlannedOrFinishedWall_ReturnsFalse()
+        {
+            Assert.IsTrue(_map.CanBuildFrom(Cell));
+
+            var blueprint = Place(Cell);
+            Assert.IsFalse(_map.CanBuildFrom(Cell));
+
+            _map.Complete(blueprint);
+            Assert.IsFalse(_map.CanBuildFrom(Cell));
+        }
+
+        [Test]
         public void AddStructure_OccupiedCell_Throws()
         {
             _map.TryPlace(Cell, _wall);
 
             Assert.Throws<InvalidOperationException>(() => _map.AddStructure(Cell));
+        }
+
+        private Blueprint Place(Vector2Int cell)
+        {
+            Blueprint placed = null;
+            Action<Blueprint> onAdded = blueprint => placed = blueprint;
+            _map.BlueprintAdded += onAdded;
+            _map.TryPlace(cell, _wall);
+            _map.BlueprintAdded -= onAdded;
+            return placed;
         }
     }
 }

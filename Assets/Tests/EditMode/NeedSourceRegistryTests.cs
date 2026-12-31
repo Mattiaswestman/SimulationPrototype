@@ -37,11 +37,11 @@ namespace Personal.Simulation.Tests
             var registry = CreateRegistry(bed);
             var user = new object();
 
-            Assert.IsTrue(bed.TryReserve(user));
+            Assert.IsTrue(bed.Reservation.TryReserve(user));
             Assert.IsFalse(registry.HasFree(NeedType.Energy));
             Assert.IsFalse(registry.TryGetFree(Cell, NeedType.Energy, out _));
 
-            bed.Release(user);
+            bed.Reservation.Release(user);
             Assert.IsTrue(registry.HasFree(NeedType.Energy));
             Assert.IsTrue(registry.TryGetFree(Cell, NeedType.Energy, out _));
         }
@@ -66,19 +66,19 @@ namespace Personal.Simulation.Tests
         public void TryReserve_AlreadyReserved_ReturnsFalse()
         {
             var bed = CreateSource(NeedType.Energy);
-            bed.TryReserve(new object());
+            bed.Reservation.TryReserve(new object());
 
-            Assert.IsFalse(bed.TryReserve(new object()));
+            Assert.IsFalse(bed.Reservation.TryReserve(new object()));
         }
 
         [Test]
         public void Release_ByOtherUser_ThrowsAndKeepsReservation()
         {
             var bed = CreateSource(NeedType.Energy);
-            bed.TryReserve(new object());
+            bed.Reservation.TryReserve(new object());
 
-            Assert.Throws<InvalidOperationException>(() => bed.Release(new object()));
-            Assert.IsFalse(bed.IsFree);
+            Assert.Throws<InvalidOperationException>(() => bed.Reservation.Release(new object()));
+            Assert.IsFalse(bed.Reservation.IsFree);
         }
 
         private static NeedSource CreateSource(NeedType type)

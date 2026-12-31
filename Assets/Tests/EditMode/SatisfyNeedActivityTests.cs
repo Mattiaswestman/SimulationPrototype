@@ -44,11 +44,11 @@ namespace Personal.Simulation.Tests
         {
             var source = AddSource(6);
             var user = new object();
-            source.TryReserve(user);
+            source.Reservation.TryReserve(user);
             var activity = CreateActivity(CreateNeed(0f), CreateBody(0));
             Assert.AreEqual(0f, activity.Priority);
 
-            source.Release(user);
+            source.Reservation.Release(user);
 
             Assert.AreEqual(2f, activity.Priority);
         }
@@ -130,7 +130,7 @@ namespace Personal.Simulation.Tests
             }
 
             Assert.IsFalse(CreateActivity(CreateNeed(0.1f), CreateBody(0)).TryStart());
-            Assert.IsTrue(source.IsFree);
+            Assert.IsTrue(source.Reservation.IsFree);
         }
 
         [Test]
@@ -147,11 +147,11 @@ namespace Personal.Simulation.Tests
         {
             var near = AddSource(2);
             var far = AddSource(8);
-            near.TryReserve(new object());
+            near.Reservation.TryReserve(new object());
 
             Assert.IsTrue(CreateActivity(CreateNeed(0.1f), CreateBody(0)).TryStart());
 
-            Assert.IsFalse(far.IsFree);
+            Assert.IsFalse(far.Reservation.IsFree);
         }
 
         [Test]
@@ -161,11 +161,11 @@ namespace Personal.Simulation.Tests
             var activity = CreateActivity(CreateNeed(0.1f), CreateBody(0));
             activity.TryStart();
             activity.Tick(DeltaTime);
-            Assert.IsFalse(source.IsFree);
+            Assert.IsFalse(source.Reservation.IsFree);
 
             activity.Stop();
 
-            Assert.IsTrue(source.IsFree);
+            Assert.IsTrue(source.Reservation.IsFree);
         }
 
         private static void RunUntilFinished(INpcActivity activity)

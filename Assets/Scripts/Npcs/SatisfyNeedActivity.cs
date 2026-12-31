@@ -47,7 +47,7 @@ namespace Personal.Simulation.Npcs
             }
 
             _sources.TryGetFree(destination, _need.Type, out _source);
-            _source.TryReserve(this);
+            _source.Reservation.TryReserve(this);
             return true;
         }
 
@@ -65,7 +65,7 @@ namespace Personal.Simulation.Npcs
 
         public void Stop()
         {
-            _source.Release(this);
+            _source.Reservation.Release(this);
             _source = null;
         }
     }

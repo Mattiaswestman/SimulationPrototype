@@ -31,7 +31,7 @@ namespace Personal.Simulation.Needs
         {
             foreach (NeedSource source in _sources.Values)
             {
-                if (source.Type == type && source.IsFree)
+                if (source.Type == type && source.Reservation.IsFree)
                 {
                     return true;
                 }
@@ -44,7 +44,7 @@ namespace Personal.Simulation.Needs
         /// </summary>
         public bool TryGetFree(Vector2Int cell, NeedType type, out NeedSource source)
         {
-            if (_sources.TryGetValue(cell, out source) && source.Type == type && source.IsFree)
+            if (_sources.TryGetValue(cell, out source) && source.Type == type && source.Reservation.IsFree)
             {
                 return true;
             }

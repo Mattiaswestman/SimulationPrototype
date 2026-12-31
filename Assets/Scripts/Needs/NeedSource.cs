@@ -1,7 +1,7 @@
 using System;
+using Personal.Simulation.Data;
 using Personal.Simulation.Enums;
 using UnityEngine;
-using UnityEngine.Assertions;
 
 namespace Personal.Simulation.Needs
 {
@@ -19,9 +19,7 @@ namespace Personal.Simulation.Needs
         /// </summary>
         public float RestorePerSecond { get; }
 
-        public bool IsFree => _user == null;
-
-        private object _user;
+        public Reservation Reservation { get; } = new Reservation();
 
         public NeedSource(Vector2Int cell, NeedType type, float restorePerSecond)
         {
@@ -33,35 +31,6 @@ namespace Personal.Simulation.Needs
             Cell = cell;
             Type = type;
             RestorePerSecond = restorePerSecond;
-        }
-
-        /// <summary>
-        /// Reserves the source for <paramref name="user"/>. Returns false if it is already reserved.
-        /// </summary>
-        public bool TryReserve(object user)
-        {
-            Assert.IsNotNull(user, "A source can only be reserved for a user.");
-
-            if (!IsFree)
-            {
-                return false;
-            }
-
-            _user = user;
-            return true;
-        }
-
-        /// <summary>
-        /// Frees the source. Only the user who reserved it may do this.
-        /// </summary>
-        public void Release(object user)
-        {
-            if (user == null || !ReferenceEquals(_user, user))
-            {
-                throw new InvalidOperationException($"The {Type} source at {Cell} is not reserved by this user.");
-            }
-
-            _user = null;
         }
     }
 }
