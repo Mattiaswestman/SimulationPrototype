@@ -116,6 +116,7 @@ namespace Personal.Simulation.Npcs
             {
                 NeedSourceView view = Spawn(prefab, cell);
                 sources.Add(view.CreateSource(cell));
+                _level.BuildMap.AddStructure(cell);
             }
         }
 

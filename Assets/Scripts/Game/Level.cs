@@ -1,5 +1,6 @@
 using System;
 using Personal.Simulation.Cameras;
+using Personal.Simulation.Construction;
 using Personal.Simulation.Data;
 using Personal.Simulation.ScriptableObjects;
 using UnityEngine;
@@ -8,7 +9,7 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Game
 {
     /// <summary>
-    /// Generates and renders the level when the scene starts, and keeps the grid for other systems.
+    /// Generates and renders the level when the scene starts, and keeps the grid and the build map for other systems.
     /// </summary>
     public class Level : MonoBehaviour
     {
@@ -18,6 +19,7 @@ namespace Personal.Simulation.Game
         public event Action Generated;
 
         public WorldGrid Grid { get; private set; }
+        public BuildMap BuildMap { get; private set; }
         public int Seed { get; private set; }
         public Rect Bounds => new Rect(0f, 0f, Grid.Width, Grid.Height);
 
@@ -43,6 +45,7 @@ namespace Personal.Simulation.Game
             Debug.Log($"Generating {_generationSettings.Width}x{_generationSettings.Height} level with seed {Seed}.");
 
             Grid = WorldGenerator.Generate(_generationSettings, Seed);
+            BuildMap = new BuildMap(Grid);
             _worldRenderer.Render(Grid);
 
             _cameraPan.Initialize(Bounds);

@@ -119,6 +119,72 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &49978671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 49978673}
+  - component: {fileID: 49978672}
+  - component: {fileID: 49978674}
+  m_Layer: 0
+  m_Name: Construction
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &49978672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49978671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c7da5a6b2d5ec3680dc8910e525daf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.Construction.BlueprintRenderer
+  _level: {fileID: 764982627}
+  _alpha: 0.4
+--- !u!4 &49978673
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49978671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &49978674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 49978671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26bdef46933a8ccd5a1634e3b149a173, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.Construction.BlueprintPlacer
+  _level: {fileID: 764982627}
+  _camera: {fileID: 1042035245}
+  _buildables:
+  - {fileID: 11400000, guid: 6a8695c5a0d4797c5ac32fcbfbb49291, type: 2}
+  - {fileID: 11400000, guid: b50eacf87940d774c9426003a27594b6, type: 2}
+  - {fileID: 11400000, guid: 033b887887a499a0187dae1a36867433, type: 2}
+  _previewAlpha: 0.7
 --- !u!1 &764982626
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,3 +620,4 @@ SceneRoots:
   - {fileID: 764982630}
   - {fileID: 1803366587}
   - {fileID: 2127236449}
+  - {fileID: 49978673}
