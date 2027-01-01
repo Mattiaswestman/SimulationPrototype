@@ -31,9 +31,8 @@ namespace Personal.Simulation.Npcs
             Assert.IsNotNull(pathfinder, $"{nameof(NpcBody)} requires a pathfinder.");
 
             _pathfinder = pathfinder;
-            // Paths never lead into obstacles, so the size used for collision checks doesn't matter.
-            _walk = new CharacterMovement(grid, walkSpeed, waterSpeedMultiplier, 0f);
-            _run = new CharacterMovement(grid, runSpeed, waterSpeedMultiplier, 0f);
+            _walk = new CharacterMovement(grid, walkSpeed, waterSpeedMultiplier);
+            _run = new CharacterMovement(grid, runSpeed, waterSpeedMultiplier);
             Position = GetCentre(startCell);
         }
 

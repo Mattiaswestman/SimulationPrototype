@@ -288,7 +288,6 @@ GameObject:
   - component: {fileID: 1042035245}
   - component: {fileID: 1042035244}
   - component: {fileID: 1042035248}
-  - component: {fileID: 1042035247}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -370,19 +369,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1042035247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1042035243}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a16e2044a60b6359b47ed7a156325ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _smoothTime: 0.15
 --- !u!114 &1042035248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -524,54 +510,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 764982630}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1803366585
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1803366587}
-  - component: {fileID: 1803366586}
-  m_Layer: 0
-  m_Name: TestCharacterSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1803366586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803366585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebbdbfb540892f669852bc2ad2c22d74, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.Testing.TestCharacterSpawner
-  _level: {fileID: 764982627}
-  _characterPrefab: {fileID: 3317593259803278952, guid: 9a21be0089a77f62297d6ec508bbb447, type: 3}
-  _cameraPan: {fileID: 1042035248}
-  _cameraFollow: {fileID: 1042035247}
---- !u!4 &1803366587
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803366585}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2127236447
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +565,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 1042035246}
   - {fileID: 764982630}
-  - {fileID: 1803366587}
   - {fileID: 2127236449}
   - {fileID: 49978673}
