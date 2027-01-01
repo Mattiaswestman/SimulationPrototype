@@ -7,6 +7,7 @@ using Personal.Simulation.Needs;
 using Personal.Simulation.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.Assertions;
+using UnityEngine.Serialization;
 
 namespace Personal.Simulation.Game
 {
@@ -33,8 +34,8 @@ namespace Personal.Simulation.Game
         [SerializeField]
         private WorldRenderer _worldRenderer;
 
-        [SerializeField]
-        private CameraPan _cameraPan;
+        [SerializeField, FormerlySerializedAs("_cameraPan")]
+        private CameraController _cameraController;
 
         private readonly Dictionary<Vector2Int, GameObject> _food = new Dictionary<Vector2Int, GameObject>();
 
@@ -42,7 +43,7 @@ namespace Personal.Simulation.Game
         {
             Assert.IsNotNull(_generationSettings, $"{nameof(Level)} requires world generation settings.");
             Assert.IsNotNull(_worldRenderer, $"{nameof(Level)} requires a {nameof(WorldRenderer)}.");
-            Assert.IsNotNull(_cameraPan, $"{nameof(Level)} requires a {nameof(CameraPan)}.");
+            Assert.IsNotNull(_cameraController, $"{nameof(Level)} requires a {nameof(CameraController)}.");
             Assert.IsNotNull(_generationSettings.FoodPrefab, "World generation settings require a food prefab.");
         }
 
@@ -58,7 +59,7 @@ namespace Personal.Simulation.Game
             _worldRenderer.Render(Grid);
             SpawnFood();
 
-            _cameraPan.Initialize(Bounds);
+            _cameraController.Initialize(Bounds);
             Generated?.Invoke();
         }
 

@@ -5,7 +5,7 @@ namespace Personal.Simulation.Controls
     /// <summary>
     /// Reads the WASD keys as a direction.
     /// </summary>
-    public static class WasdInput
+    public static class KeyboardInput
     {
         /// <summary>
         /// Each axis is -1, 0 or 1, so diagonals are longer than 1. Normalize before using it as a direction.

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Personal.Simulation.Controls
 {
     /// <summary>
-    /// Finds the grid cell under the mouse.
+    /// Reads the mouse: the grid cell under it and the scroll wheel.
     /// </summary>
     public static class MouseInput
     {
@@ -21,6 +21,14 @@ namespace Personal.Simulation.Controls
 
             cell = Vector2Int.FloorToInt(camera.ScreenToWorldPoint(mousePosition));
             return true;
+        }
+
+        /// <summary>
+        /// Scroll this frame, positive away from the user. Zero if the mouse is outside the camera's view.
+        /// </summary>
+        public static float ReadScroll(Camera camera)
+        {
+            return camera.pixelRect.Contains(Input.mousePosition) ? Input.mouseScrollDelta.y : 0f;
         }
     }
 }
