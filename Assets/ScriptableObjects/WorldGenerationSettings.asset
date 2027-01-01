@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469194754f166c8989e930185e5a6f83, type: 3}
   m_Name: WorldGenerationSettings
   m_EditorClassIdentifier: 
-  _width: 100
-  _height: 100
+  _width: 300
+  _height: 300
   _noiseScale: 0.08
   _waterLevel: 0.35
   _mountainLevel: 0.7
+  _foodPrefab: {fileID: 9042921380622634957, guid: 127e50cff9b166006be1f56760819bde, type: 3}
+  _foodPer10000Cells: 20
   _seed: 0
   _useRandomSeed: 1

@@ -1,3 +1,4 @@
+using Personal.Simulation.Needs;
 using UnityEngine;
 
 namespace Personal.Simulation.ScriptableObjects
@@ -12,6 +13,8 @@ namespace Personal.Simulation.ScriptableObjects
         public float MountainLevel => _mountainLevel;
         public int Seed => _seed;
         public bool UseRandomSeed => _useRandomSeed;
+        public NeedSourceView FoodPrefab => _foodPrefab;
+        public float FoodPer10000Cells => _foodPer10000Cells;
 
         [Header("Size")]
         [SerializeField, Min(1)]
@@ -32,6 +35,14 @@ namespace Personal.Simulation.ScriptableObjects
         [Tooltip("Cells with noise at or above this value become mountain.")]
         [SerializeField, Range(0f, 1f)]
         private float _mountainLevel = 0.7f;
+
+        [Header("Food")]
+        [SerializeField]
+        private NeedSourceView _foodPrefab;
+
+        [Tooltip("Food sources per 10 000 cells (a 100x100 area), so the amount grows with the size of the map.")]
+        [SerializeField, Min(0f)]
+        private float _foodPer10000Cells = 20f;
 
         [Header("Seed")]
         [SerializeField]

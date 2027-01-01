@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using Personal.Simulation.Data;
 using Personal.Simulation.Enums;
 using Personal.Simulation.Game;
-using Personal.Simulation.Needs;
 using Personal.Simulation.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.Assertions;
@@ -10,7 +9,7 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Npcs
 {
     /// <summary>
-    /// Places food, beds and NPCs near the middle of the map once the level is generated. The same level seed gives
+    /// Places NPCs near the middle of the map once the level is generated. The same level seed gives
     /// the same placement.
     /// </summary>
     public class ColonySpawner : MonoBehaviour
@@ -21,27 +20,13 @@ namespace Personal.Simulation.Npcs
         [SerializeField]
         private NpcSettings _npcSettings;
 
-        [Header("Prefabs")]
         [SerializeField]
         private Npc _npcPrefab;
 
-        [SerializeField]
-        private NeedSourceView _foodPrefab;
-
-        [SerializeField]
-        private NeedSourceView _bedPrefab;
-
-        [Header("Amounts")]
         [SerializeField, Min(0)]
         private int _npcCount = 5;
 
-        [SerializeField, Min(0)]
-        private int _foodCount = 4;
-
-        [SerializeField, Min(0)]
-        private int _bedCount = 5;
-
-        [Tooltip("How far from the middle of the colony things are placed, in cells.")]
+        [Tooltip("How far from the middle of the colony NPCs are placed, in cells.")]
         [SerializeField, Min(1)]
         private int _radius = 20;
 
@@ -50,8 +35,6 @@ namespace Personal.Simulation.Npcs
             Assert.IsNotNull(_level, $"{nameof(ColonySpawner)} requires a {nameof(Level)}.");
             Assert.IsNotNull(_npcSettings, $"{nameof(ColonySpawner)} requires NPC settings.");
             Assert.IsNotNull(_npcPrefab, $"{nameof(ColonySpawner)} requires an NPC prefab.");
-            Assert.IsNotNull(_foodPrefab, $"{nameof(ColonySpawner)} requires a food prefab.");
-            Assert.IsNotNull(_bedPrefab, $"{nameof(ColonySpawner)} requires a bed prefab.");
         }
 
         private void OnEnable()
@@ -76,17 +59,12 @@ namespace Personal.Simulation.Npcs
 
             var pathfinder = new GridPathfinder(grid, _npcSettings.WaterSpeedMultiplier);
             var random = new System.Random(_level.Seed);
-            List<Vector2Int> freeCells = GetSpawnCells(grid, pathfinder, colonyCentre);
+            List<Vector2Int> freeCells = GetSpawnCells(pathfinder, colonyCentre);
 
-            int wantedCells = _foodCount + _bedCount + _npcCount;
-            if (freeCells.Count < wantedCells)
+            if (freeCells.Count < _npcCount)
             {
-                Debug.LogWarning($"Only {freeCells.Count} of the {wantedCells} cells needed for the colony are available around {colonyCentre}. Some things are not placed.");
+                Debug.LogWarning($"Only {freeCells.Count} of the {_npcCount} cells needed for the colony are available around {colonyCentre}. Some NPCs are not placed.");
             }
-
-            // Sources first, so that they are not the ones left out if there is too little space.
-            SpawnSources(_foodPrefab, _foodCount, freeCells, random);
-            SpawnSources(_bedPrefab, _bedCount, freeCells, random);
 
             for (int i = 0; i < _npcCount && TryTakeRandomCell(freeCells, random, out var cell); i++)
             {
@@ -99,24 +77,14 @@ namespace Personal.Simulation.Npcs
         }
 
         /// <summary>
-        /// Grass cells within the radius that can be walked to from the centre, so NPCs can reach every source.
+        /// Free grass cells within the radius that can be walked to from the centre.
         /// </summary>
-        private List<Vector2Int> GetSpawnCells(WorldGrid grid, GridPathfinder pathfinder, Vector2Int centre)
+        private List<Vector2Int> GetSpawnCells(GridPathfinder pathfinder, Vector2Int centre)
         {
             List<Vector2Int> cells = pathfinder.GetReachableCells(centre);
-            cells.RemoveAll(cell => grid.Get(cell.x, cell.y) != TerrainType.Grass
+            cells.RemoveAll(cell => !_level.BuildMap.CanPlace(cell)
                 || (cell - centre).sqrMagnitude > _radius * _radius);
             return cells;
-        }
-
-        private void SpawnSources(NeedSourceView prefab, int count, List<Vector2Int> freeCells, System.Random random)
-        {
-            for (int i = 0; i < count && TryTakeRandomCell(freeCells, random, out var cell); i++)
-            {
-                NeedSourceView view = Spawn(prefab, cell);
-                _level.NeedSources.Add(view.CreateSource(cell));
-                _level.BuildMap.AddStructure(cell);
-            }
         }
 
         private T Spawn<T>(T prefab, Vector2Int cell) where T : Component

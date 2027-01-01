@@ -7,7 +7,7 @@ namespace Personal.Simulation.Needs
 {
     /// <summary>
     /// Something in the world that satisfies a need, such as food or a bed. It serves one user at a time, who
-    /// reserves it before walking there. It never runs out.
+    /// reserves it before walking there. Some, such as food, are gone after being used.
     /// </summary>
     public class NeedSource
     {
@@ -19,9 +19,14 @@ namespace Personal.Simulation.Needs
         /// </summary>
         public float RestorePerSecond { get; }
 
+        /// <summary>
+        /// True if the source is removed from the level once it has filled a need.
+        /// </summary>
+        public bool IsConsumedOnUse { get; }
+
         public Reservation Reservation { get; } = new Reservation();
 
-        public NeedSource(Vector2Int cell, NeedType type, float restorePerSecond)
+        public NeedSource(Vector2Int cell, NeedType type, float restorePerSecond, bool isConsumedOnUse = false)
         {
             if (restorePerSecond <= 0f)
             {
@@ -31,6 +36,7 @@ namespace Personal.Simulation.Needs
             Cell = cell;
             Type = type;
             RestorePerSecond = restorePerSecond;
+            IsConsumedOnUse = isConsumedOnUse;
         }
     }
 }

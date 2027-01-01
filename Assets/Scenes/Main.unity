@@ -184,7 +184,6 @@ MonoBehaviour:
   _buildables:
   - {fileID: 11400000, guid: 6a8695c5a0d4797c5ac32fcbfbb49291, type: 2}
   - {fileID: 11400000, guid: b50eacf87940d774c9426003a27594b6, type: 2}
-  - {fileID: 11400000, guid: 033b887887a499a0187dae1a36867433, type: 2}
   _previewAlpha: 0.7
 --- !u!114 &49978675
 MonoBehaviour:
@@ -340,7 +339,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 8
+  orthographic size: 12
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -605,11 +604,7 @@ MonoBehaviour:
   _level: {fileID: 764982627}
   _npcSettings: {fileID: 11400000, guid: 3d9f604188f703a5692b40a3bbbdbc36, type: 2}
   _npcPrefab: {fileID: 329327632309131243, guid: 79f06fa78d375d555bed8d97bd8237be, type: 3}
-  _foodPrefab: {fileID: 9042921380622634957, guid: 127e50cff9b166006be1f56760819bde, type: 3}
-  _bedPrefab: {fileID: 4865671295345280229, guid: 8e9dec956c4bd7cb9930988f49ea9596, type: 3}
   _npcCount: 5
-  _foodCount: 4
-  _bedCount: 3
   _radius: 20
 --- !u!4 &2127236449
 Transform:

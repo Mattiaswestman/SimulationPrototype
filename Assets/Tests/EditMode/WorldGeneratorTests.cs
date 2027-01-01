@@ -3,6 +3,7 @@ using NUnit.Framework;
 using Personal.Simulation.Data;
 using Personal.Simulation.Enums;
 using Personal.Simulation.Game;
+using UnityEngine;
 
 namespace Personal.Simulation.Tests
 {
@@ -71,6 +72,71 @@ namespace Personal.Simulation.Tests
         public void Generate_MountainLevelBelowWaterLevel_Throws()
         {
             Assert.Throws<ArgumentException>(() => WorldGenerator.Generate(Width, Height, NoiseScale, 0.6f, 0.4f, seed: 1));
+        }
+
+        [TestCase(100, 100, 20)]
+        [TestCase(300, 300, 180)]
+        [TestCase(200, 50, 20)]
+        public void GetFoodCount_GrowsWithArea(int width, int height, int expected)
+        {
+            Assert.AreEqual(expected, WorldGenerator.GetFoodCount(width, height, 20f));
+        }
+
+        [Test]
+        public void GenerateFoodCells_ReturnsUniqueGrassCells()
+        {
+            var grid = Generate(seed: 7);
+
+            var cells = WorldGenerator.GenerateFoodCells(grid, 50, seed: 7);
+
+            Assert.AreEqual(50, cells.Count);
+            CollectionAssert.AllItemsAreUnique(cells);
+            foreach (var cell in cells)
+            {
+                Assert.AreEqual(TerrainType.Grass, grid.Get(cell.x, cell.y), $"Food on the wrong terrain at {cell}.");
+            }
+        }
+
+        [Test]
+        public void GenerateFoodCells_SameSeed_ProducesSameCells()
+        {
+            var grid = Generate(seed: 7);
+
+            CollectionAssert.AreEqual(
+                WorldGenerator.GenerateFoodCells(grid, 20, seed: 42),
+                WorldGenerator.GenerateFoodCells(grid, 20, seed: 42));
+        }
+
+        [Test]
+        public void GenerateFoodCells_AllGrass_SpreadsOverEveryQuarter()
+        {
+            var grid = WorldGenerator.Generate(100, 100, NoiseScale, -1f, 2f, seed: 3);
+
+            var cells = WorldGenerator.GenerateFoodCells(grid, 20, seed: 3);
+
+            for (int quarter = 0; quarter < 4; quarter++)
+            {
+                int inQuarter = cells.FindAll(cell => cell.x / 50 + cell.y / 50 * 2 == quarter).Count;
+                Assert.GreaterOrEqual(inQuarter, 3, $"Too little food in quarter {quarter}.");
+            }
+        }
+
+        [Test]
+        public void GenerateFoodCells_TooLittleGrass_ReturnsOnlyTheGrassCells()
+        {
+            var grid = new WorldGrid(3, 3);
+            grid.Set(1, 1, TerrainType.Grass);
+            for (int x = 0; x < 3; x++)
+            {
+                grid.Set(x, 0, TerrainType.Water);
+                grid.Set(x, 2, TerrainType.Mountain);
+            }
+            grid.Set(0, 1, TerrainType.Water);
+            grid.Set(2, 1, TerrainType.Water);
+
+            var cells = WorldGenerator.GenerateFoodCells(grid, 5, seed: 1);
+
+            CollectionAssert.AreEqual(new[] { new Vector2Int(1, 1) }, cells);
         }
 
         private static WorldGrid Generate(int seed)

@@ -169,6 +169,47 @@ namespace Personal.Simulation.Tests
             Assert.IsTrue(source.Reservation.IsFree);
         }
 
+        [Test]
+        public void Tick_ConsumableSource_IsRemovedOnlyFromItsCellAfterUse()
+        {
+            AddSource(6, isConsumedOnUse: true);
+            AddSource(9, isConsumedOnUse: true);
+            var activity = CreateActivity(CreateNeed(0.1f), CreateBody(0));
+            activity.TryStart();
+
+            RunUntilFinished(activity);
+            activity.Stop();
+
+            Assert.IsFalse(_sources.TryGetFree(new Vector2Int(6, 1), NeedType.Hunger, out _));
+            Assert.IsTrue(_sources.TryGetFree(new Vector2Int(9, 1), NeedType.Hunger, out _));
+        }
+
+        [Test]
+        public void Tick_LastingSource_RemainsAfterUse()
+        {
+            AddSource(6);
+            var activity = CreateActivity(CreateNeed(0.1f), CreateBody(0));
+            activity.TryStart();
+
+            RunUntilFinished(activity);
+            activity.Stop();
+
+            Assert.IsTrue(_sources.TryGetFree(new Vector2Int(6, 1), NeedType.Hunger, out _));
+        }
+
+        [Test]
+        public void Stop_BeforeFinished_KeepsConsumableSource()
+        {
+            AddSource(6, isConsumedOnUse: true);
+            var activity = CreateActivity(CreateNeed(0.1f), CreateBody(0));
+            activity.TryStart();
+            activity.Tick(DeltaTime);
+
+            activity.Stop();
+
+            Assert.IsTrue(_sources.TryGetFree(new Vector2Int(6, 1), NeedType.Hunger, out _));
+        }
+
         private static void RunUntilFinished(INpcActivity activity)
         {
             const int maxTicks = 1000;
@@ -182,9 +223,9 @@ namespace Personal.Simulation.Tests
             Assert.Fail($"Not finished after {maxTicks} ticks.");
         }
 
-        private NeedSource AddSource(int x)
+        private NeedSource AddSource(int x, bool isConsumedOnUse = false)
         {
-            var source = new NeedSource(new Vector2Int(x, 1), NeedType.Hunger, 0.2f);
+            var source = new NeedSource(new Vector2Int(x, 1), NeedType.Hunger, 0.2f, isConsumedOnUse);
             _sources.Add(source);
             return source;
         }

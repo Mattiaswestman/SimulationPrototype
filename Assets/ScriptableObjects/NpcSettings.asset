@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NpcSettings
   m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.ScriptableObjects.NpcSettings
   _walkSpeed: 1
-  _runSpeed: 2
+  _runSpeed: 3
   _waterSpeedMultiplier: 0.5
   _wanderRadius: 8
   _needs:

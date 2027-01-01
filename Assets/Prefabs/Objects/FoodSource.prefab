@@ -107,3 +107,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Personal.Simulation::Personal.Simulation.Needs.NeedSourceView
   _type: 0
   _secondsToFill: 4
+  _isConsumedOnUse: 1

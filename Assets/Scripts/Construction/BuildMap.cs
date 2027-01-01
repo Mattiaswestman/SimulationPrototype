@@ -99,6 +99,17 @@ namespace Personal.Simulation.Construction
         }
 
         /// <summary>
+        /// Frees a cell whose structure is gone, such as eaten food.
+        /// </summary>
+        public void RemoveStructure(Vector2Int cell)
+        {
+            if (!_structures.Remove(cell))
+            {
+                throw new InvalidOperationException($"There is no structure at {cell}.");
+            }
+        }
+
+        /// <summary>
         /// True if the blueprint is still waiting to be finished, so neither completed nor cancelled.
         /// </summary>
         public bool Contains(Blueprint blueprint)

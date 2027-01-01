@@ -15,9 +15,13 @@ namespace Personal.Simulation.Needs
         [SerializeField, Min(0.1f)]
         private float _secondsToFill = 5f;
 
+        [Tooltip("True if this disappears after filling a need, such as food.")]
+        [SerializeField]
+        private bool _isConsumedOnUse;
+
         public NeedSource CreateSource(Vector2Int cell)
         {
-            return new NeedSource(cell, _type, 1f / _secondsToFill);
+            return new NeedSource(cell, _type, 1f / _secondsToFill, _isConsumedOnUse);
         }
     }
 }

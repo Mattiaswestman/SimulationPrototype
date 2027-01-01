@@ -82,6 +82,16 @@ namespace Personal.Simulation.Tests
         }
 
         [Test]
+        public void RemoveStructure_FreesCell()
+        {
+            _map.AddStructure(Cell);
+
+            _map.RemoveStructure(Cell);
+
+            Assert.IsTrue(_map.CanPlace(Cell));
+        }
+
+        [Test]
         public void TryCancel_Blueprint_RemovesItAndFreesCell()
         {
             Blueprint added = null;

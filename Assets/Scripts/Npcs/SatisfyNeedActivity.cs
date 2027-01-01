@@ -7,7 +7,8 @@ using UnityEngine.Assertions;
 namespace Personal.Simulation.Npcs
 {
     /// <summary>
-    /// Runs to the nearest free source of a need, such as food or a bed, and uses it until the need is full.
+    /// Runs to the nearest free source of a need, such as food or a bed, and uses it until the need is full. A source
+    /// that is consumed on use is then removed.
     /// </summary>
     public class SatisfyNeedActivity : INpcActivity
     {
@@ -64,7 +65,16 @@ namespace Personal.Simulation.Npcs
             }
 
             _need.Restore(_source.RestorePerSecond * deltaTime);
-            return _need.IsFull;
+            if (!_need.IsFull)
+            {
+                return false;
+            }
+
+            if (_source.IsConsumedOnUse)
+            {
+                _sources.Remove(_source);
+            }
+            return true;
         }
 
         public void Stop()

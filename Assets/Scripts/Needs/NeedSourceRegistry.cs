@@ -11,6 +11,8 @@ namespace Personal.Simulation.Needs
     /// </summary>
     public class NeedSourceRegistry
     {
+        public event Action<NeedSource> Removed;
+
         private readonly Dictionary<Vector2Int, NeedSource> _sources = new Dictionary<Vector2Int, NeedSource>();
 
         public void Add(NeedSource source)
@@ -21,6 +23,19 @@ namespace Personal.Simulation.Needs
             {
                 throw new InvalidOperationException($"There is already a source at {source.Cell}.");
             }
+        }
+
+        public void Remove(NeedSource source)
+        {
+            Assert.IsNotNull(source, "Cannot remove a null source.");
+
+            if (!_sources.TryGetValue(source.Cell, out var current) || current != source)
+            {
+                throw new InvalidOperationException($"The source at {source.Cell} is not registered.");
+            }
+
+            _sources.Remove(source.Cell);
+            Removed?.Invoke(source);
         }
 
         /// <summary>
