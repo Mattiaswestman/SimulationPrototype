@@ -36,3 +36,8 @@ Organize assets into folders.
 # Workflow
 - Propose a plan and the files you'll change before writing code, unless I've already said exactly what to do.
 - Work in small steps, and don't commit unless I ask.
+
+## Submodule
+- The Services submodule collects packages that can be useful in any project. For example SaveService, AudioService, UIService, etc.
+- Prefer using the Services submodule if it has a package that is useful for the task.
+- If something is needed for the task that can be useful in other projects too, notify me about this and we can discuss creating a new package for it in the Services submodule instead.
